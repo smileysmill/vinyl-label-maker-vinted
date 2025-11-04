@@ -1,0 +1,59 @@
+:root{
+  --bg:#0f172a; --ink:#fff;
+  --btn:#0ea5e9; --btnh:#0284c7;
+  --panel:rgba(255,255,255,.08); --ring:#2f3946;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,system-ui,sans-serif}
+.wrap{padding:18px 14px}
+h1{margin:10px 0 12px;text-align:center;font-size:32px}
+
+.lang{display:flex;gap:8px;justify-content:center}
+.lang button{padding:6px 10px;border:none;border-radius:7px;background:#1f2937;color:#fff;cursor:pointer}
+
+.toolbar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0 16px}
+button{background:var(--btn);color:#fff;border:none;padding:10px 14px;border-radius:9px;font-weight:700;cursor:pointer}
+button:hover{background:var(--btnh)}
+button.secondary{background:#334155}button.secondary:hover{background:#475569}
+
+.panels{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.panel{display:grid;grid-template-columns:repeat(4, minmax(160px,1fr));gap:10px;background:var(--panel);padding:12px;border-radius:12px;max-width:1200px;width:100%}
+.panel strong{grid-column:1/-1}
+.panel label{display:flex;align-items:center;gap:8px}
+.panel input,.panel select{padding:6px;border-radius:6px;border:1px solid #d1d5db;background:#fff;color:#111}
+.panel input[type="color"]{width:44px;height:32px;padding:0;border:none}
+.group{display:none}.group-text{display:block}
+.arc{display:grid;grid-template-columns:repeat(4, minmax(160px,1fr));gap:10px}
+#elementSelect{min-width:200px}
+
+main{display:flex;justify-content:center}
+#stage{position:relative}
+#label{width:600px;height:600px;border-radius:50%;overflow:hidden;border:2px solid var(--ring);background:#fff}
+canvas{display:block;width:100%;height:100%;touch-action:none} /* wichtig für mobiles Dragging */
+
+/* Trash (drop to delete) */
+#trash{position:absolute;right:-56px;top:-56px;width:52px;height:52px;border-radius:14px;background:#ef4444;display:flex;align-items:center;justify-content:center;font-size:28px;user-select:none;z-index:2}
+#trash.drag{outline:3px dashed #fff}
+
+.foot{opacity:.7;text-align:center}
+
+/* ===== Tablet: Panels sauber umbrechen ===== */
+@media (max-width: 900px){
+  .panel{grid-template-columns:repeat(2, minmax(160px,1fr))}
+  .arc{grid-template-columns:1fr 1fr}
+  #label{width:92vw;height:92vw}
+  #trash{right:0}
+}
+
+/* ===== Phone: alles einspaltig & kompakt ===== */
+@media (max-width: 560px){
+  h1{font-size:24px}
+  .panel{grid-template-columns:1fr}
+  .arc{grid-template-columns:1fr}
+  .panel label, .panel button{width:100%}
+  button, select, input[type="color"], input[type="number"]{font-size:14px}
+  #label{width:92vw;height:92vw;margin:8px auto 0}
+}
+
+/* Canvas auf Touch-Geräten dragbar machen */
+canvas { touch-action: none; }
